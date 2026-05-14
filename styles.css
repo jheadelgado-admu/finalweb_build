@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&family=Montserrat:wght@700&family=Raleway:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  background: #fafaf9;
+  color: #00031e;
+  overflow-x: hidden;
+  min-width: 1200px;
+}
+
+/* ── GRADIENT TEXT ─────────────────────────────────────────── */
+.gt-gold-h1 {
+  background: linear-gradient(113deg, #fafaf9 35%, #ffce21 60%, #fafaf9 86%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.gt-gold-h2 {
+  background: linear-gradient(156deg, #fafaf9 30%, #ffce21 44%, #fafaf9 54%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.gt-blue {
+  background: linear-gradient(90deg, #1e3a8a 0%, #498ee8 50%, #1e3a8a 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.gt-connect {
+  background: linear-gradient(123deg, #fafaf9 40%, #ffce21 75%, #fafaf9 101%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* ── SECTION SHELLS ────────────────────────────────────────── */
+.s-dark  { background: #00031d; position: relative; overflow: hidden; }
+.s-light { background: #fafaf9; position: relative; overflow: hidden; }
+
+.s-texture {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: .15; pointer-events: none; z-index: 0;
+}
+
+.s-inner      { max-width: 1440px; margin: 0 auto; padding: 120px 150px; position: relative; z-index: 1; }
+.s-inner--nav { max-width: 1440px; margin: 0 auto; padding: 30px 150px;  position: relative; z-index: 10; }
+.s-inner--ft  { max-width: 1440px; margin: 0 auto; padding: 120px 180px; position: relative; z-index: 1; }
+
+/* ── NAVBAR ────────────────────────────────────────────────── */
+.navbar { display: flex; align-items: center; justify-content: space-between; }
+
+.logo { display: flex; flex-direction: column; gap: 2px; }
+
+.logo-ateneo { width: 56px; height: 14px; overflow: hidden; position: relative; }
+.logo-ateneo img {
+  position: absolute;
+  height: 258%; top: -78%; left: -61%;
+  width: 164%; max-width: none;
+}
+
+.logo-name {
+  font-family: 'Montserrat', sans-serif; font-weight: 700;
+  font-size: 26px; color: #fafaf9; line-height: 1;
+}
+
+.nav-links {
+  display: flex; gap: 50px; list-style: none;
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 18px; color: white;
+}
+.nav-links a { color: white; text-decoration: none; white-space: nowrap; }
+.nav-links a:hover { color: #ffce21; }
+
+.btn-contact {
+  background: linear-gradient(180deg, #0e101f 0%, #2b2c32 100%);
+  border: none; padding: 10px 15px; border-radius: 9999px;
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 18px; color: #fafaf9; cursor: pointer;
+  box-shadow: 0 2px 5px rgba(228,185,31,.2), 0 4px 4px rgba(0,0,0,.1),
+              inset 1px 1px 0 rgba(255,206,33,.5), inset -1px -1px 0 rgba(255,255,255,.3),
+              inset 0 0 16px rgba(242,242,242,.15);
+  text-decoration: none; display: inline-block; white-space: nowrap;
+}
+.btn-contact:hover { opacity: .9; }
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.hero-body {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-left { display: flex; flex-direction: column; gap: 80px; flex: 1; max-width: 640px; }
+
+.hero-headline { display: flex; flex-direction: column; gap: 20px; }
+
+.hero-title {
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 96px; line-height: 1;
+}
+
+.hero-subtitle {
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: #bbbecf; line-height: 1.6;
+}
+.hero-subtitle strong { color: #fafaf9; font-weight: 500; }
+
+.btn-cta {
+  background: linear-gradient(180deg, #0c0e1c 0%, #1e2030 100%);
+  border: none; padding: 14px 28px; border-radius: 9999px;
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 22px; color: #fafaf9; cursor: pointer;
+  box-shadow:
+    0 0 0 1.5px rgba(255, 206, 33, 0.75),   /* gold border */
+    0 0 14px rgba(228, 185, 31, 0.55),        /* inner glow */
+    0 0 32px rgba(228, 185, 31, 0.25),        /* outer glow spread */
+    inset 0 0 14px rgba(242, 242, 242, 0.06);
+  text-decoration: none; display: inline-block;
+  align-self: flex-start; /* prevent column-flex stretch */
+}
+.btn-cta:hover { opacity: .9; }
+
+.hero-right {
+  position: relative; width: 500px; height: 532px; flex-shrink: 0;
+}
+.hero-ellipse { position: absolute; }
+/* Exact Figma offsets (ml/mt within the inline-grid cell) */
+.ellipse-tr  { width: 203px; height: 278px; left: 157px; top: 0; }
+.ellipse-bl  { width: 389px; height: 77px;  left: 0;     top: 414px; }
+.ellipse-br  { width: 245px; height: 49px;  left: 215px; top: 480px; }
+
+/* Phone mockup: container clips the wide dual-phone composite image */
+.hero-phone-wrap {
+  position: absolute;
+  width: 385px; height: 508px;
+  left: 52px; top: 2px;
+  overflow: hidden;
+  z-index: 1; /* renders above the glow ellipses */
+}
+.hero-phone-img {
+  position: absolute;
+  width: 157.4%; height: 100%;
+  left: -8.58%; top: 0;
+  max-width: none;
+}
+
+/* ── VENTURES ──────────────────────────────────────────────── */
+.section-heading-center { text-align: center; width: 100%; }
+
+.ventures-grid { display: flex; gap: 40px; justify-content: center; align-items: stretch; }
+
+.venture-card {
+  background: rgba(250,250,249,.7);
+  border-radius: 34px; padding: 30px; width: 350px;
+  display: flex; flex-direction: column; gap: 30px;
+  box-shadow: 0 4px 5px rgba(73,142,232,.2),
+              inset 1px 1px 0 rgba(30,77,139,.5), inset -1px -1px 0 rgba(30,77,139,.5),
+              inset 0 0 16px rgba(242,242,242,.8);
+}
+
+.venture-img-wrap {
+  position: relative; width: 100%; aspect-ratio: 1;
+  background: rgba(255,255,255,.5); border-radius: 14px; overflow: hidden;
+}
+.venture-img-wrap img.app-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.venture-img-wrap.kanji-bg { background: #fcf1c4; }
+.venture-img-wrap.kanji-bg img.app-img {
+  width: 184px; height: 184px; top: 53px; left: 53px; inset: auto;
+}
+.venture-icon {
+  position: absolute; right: 15px; top: 15px; width: 40px; height: 40px;
+}
+
+.venture-info { display: flex; flex-direction: column; gap: 15px; }
+.venture-title {
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 30px; color: #00031e; letter-spacing: -0.6px; line-height: 1;
+}
+.venture-desc {
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: #00031e; line-height: 1.6;
+}
+
+/* ── PROJECTS ──────────────────────────────────────────────── */
+.project-list { display: flex; flex-direction: column; gap: 25px; }
+
+.project-card {
+  display: flex; gap: 50px; align-items: center; padding: 20px;
+  border-radius: 34px;
+  background: rgba(4,13,37,.25);
+  box-shadow: 0 2px 5px rgba(228,185,31,.2), 0 4px 4px rgba(0,0,0,.1),
+              inset 1px 1px 0 rgba(255,206,33,.25), inset -1px -1px 0 rgba(255,206,33,.25),
+              inset 0 0 16px rgba(242,242,242,.05);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+
+.project-logo {
+  flex-shrink: 0; border-radius: 17px; overflow: hidden;
+  width: 164px; height: 164px;
+  display: flex; align-items: center; justify-content: center;
+}
+.project-logo.has-bg { background: white; }
+.project-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project-logo.breathe img { width: 201px; height: auto; object-fit: contain; }
+.project-logo.no-frame { background: none; border-radius: 0; }
+
+.project-content { flex: 1; display: flex; flex-direction: column; gap: 25px; }
+
+.project-title-row { display: flex; align-items: center; gap: 20px; }
+.project-title {
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 30px; color: white; letter-spacing: -0.6px; line-height: 1;
+}
+.project-ext { width: 30px; height: 30px; flex-shrink: 0; }
+
+.project-desc {
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: white; line-height: 1.6;
+}
+
+.tags { display: flex; gap: 12px; flex-wrap: wrap; }
+.tag {
+  border: 0.5px solid #498ee8; border-radius: 9999px; padding: 8px 10px;
+  font-family: 'League Spartan', sans-serif; font-weight: 400;
+  font-size: 14px; color: #7f869d; white-space: nowrap;
+}
+
+/* ── RESEARCH ──────────────────────────────────────────────── */
+.research-header { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 50px; }
+.research-sub {
+  font-family: 'Raleway', sans-serif; font-weight: 500; font-size: 16px;
+  color: #585858; max-width: 846px; text-align: center; line-height: 1.6;
+}
+
+.research-cols { display: flex; gap: 48px; align-items: flex-start; }
+.research-col  { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.research-year {
+  font-family: 'League Spartan', sans-serif; font-weight: 700;
+  font-size: 30px; color: #e4b91f; letter-spacing: -0.6px;
+}
+
+.research-card {
+  background: rgba(250,250,249,.8);
+  border-radius: 34px; padding: 30px;
+  display: flex; flex-direction: column; gap: 20px;
+  box-shadow: 0 4px 5px rgba(73,142,232,.2),
+              inset 1px 1px 0 rgba(30,77,139,.5), inset -1px -1px 0 rgba(30,77,139,.5),
+              inset 0 0 16px rgba(242,242,242,.8);
+}
+
+.paper { display: flex; flex-direction: column; gap: 10px; }
+.paper-title {
+  font-family: 'Raleway', sans-serif; font-weight: 500; font-size: 16px;
+  color: #1e3a8a; line-height: 1.5;
+}
+.paper-journal {
+  display: inline-block; border: 0.5px solid #ffce21; border-radius: 9999px;
+  padding: 5px 10px; font-family: 'League Spartan', sans-serif;
+  font-weight: 400; font-size: 10px; color: #7f869d; white-space: nowrap;
+  align-self: flex-start;
+}
+.paper-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(30,58,138,.2), transparent);
+}
+
+/* ── NEWS ──────────────────────────────────────────────────── */
+.news-header { display: flex; align-items: center; gap: 40px; margin-bottom: 50px; }
+.news-heading {
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 60px; letter-spacing: -1.8px; white-space: nowrap;
+}
+
+.btn-blue {
+  background: linear-gradient(180deg, #498ee8 0%, #1e3a8a 100%);
+  padding: 15px 20px; border-radius: 9999px;
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 24px; color: #fafaf9; text-decoration: none;
+  display: inline-block; cursor: pointer; border: none;
+  box-shadow: 0 2px 5px rgba(73,142,232,.2), 0 4px 4px rgba(0,0,0,.1),
+              inset 1px 1px 0 rgba(73,142,232,.5), inset 0 0 16px rgba(242,242,242,.15);
+  white-space: nowrap;
+}
+.btn-blue:hover { opacity: .9; }
+
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+.news-card {
+  background: rgba(250,250,249,.7);
+  border-radius: 34px; padding: 30px;
+  display: flex; flex-direction: column; gap: 25px;
+  justify-content: space-between;
+  box-shadow: 0 4px 5px rgba(73,142,232,.2),
+              inset 1px 1px 0 rgba(30,77,139,.5), inset -1px -1px 0 rgba(30,77,139,.5),
+              inset 0 0 16px rgba(242,242,242,.8);
+}
+.news-img {
+  width: 100%; height: 220px; border-radius: 14px;
+  overflow: hidden; background: rgba(255,255,255,.5);
+}
+.news-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.news-title {
+  font-family: 'Raleway', sans-serif; font-weight: 700;
+  font-size: 20px; color: #00031e; line-height: 1.4;
+}
+.news-link {
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: #1e3a8a; text-decoration: none;
+}
+.news-link:hover { text-decoration: underline; }
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+.footer-row { display: flex; gap: 50px; align-items: center; margin-bottom: 20px; }
+
+.footer-logo { display: flex; flex-direction: column; gap: 5px; }
+.footer-ateneo { width: 139px; height: 34px; overflow: hidden; position: relative; }
+.footer-ateneo img {
+  position: absolute; height: 258%; top: -78%; left: -61%;
+  width: 164%; max-width: none;
+}
+.footer-logo-name {
+  font-family: 'Montserrat', sans-serif; font-weight: 700;
+  font-size: 65px; color: #fafaf9; line-height: 1;
+}
+
+.footer-right { flex: 1; display: flex; flex-direction: column; gap: 25px; align-items: flex-end; }
+.footer-connect {
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 30px; letter-spacing: -0.6px; white-space: nowrap;
+}
+.footer-social img { height: 30px; width: auto; }
+.footer-copy {
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: white; max-width: 338px; line-height: 1.5;
+}
+
+/* ── WORKSHOPS ─────────────────────────────────────────────── */
+.workshops-programs { display: flex; flex-direction: column; gap: 40px; }
+
+.program-card {
+  border-radius: 34px;
+  box-shadow: 0 4px 5px rgba(73,142,232,.2),
+              inset 1px 1px 0 rgba(30,77,139,.5), inset -1px -1px 0 rgba(30,77,139,.5),
+              inset 0 0 16px rgba(242,242,242,.8);
+  overflow: hidden; background: rgba(250,250,249,.7);
+}
+
+.program-inner {
+  background: white;
+  display: flex; gap: 50px; align-items: center;
+  padding: 24px 36px; border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(137,145,162,.12);
+}
+
+.program-img {
+  width: 300px; height: 300px; border-radius: 14px;
+  overflow: hidden; flex-shrink: 0; background: #1e3a8a;
+}
+.program-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.program-details { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.program-title {
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 30px; color: #212e36; letter-spacing: -0.6px; line-height: 1;
+}
+.program-meta {
+  display: flex; flex-direction: column; gap: 5px;
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 14px; color: #212e36; line-height: 1.4;
+}
+.program-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(30,58,138,.2), transparent);
+}
+.program-desc {
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: #212e36; line-height: 1.6;
+}
+
+.btn-signup {
+  background: linear-gradient(180deg, #498ee8 0%, #1e3a8a 100%);
+  padding: 10px 20px; border-radius: 9999px;
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: #fafaf9; text-decoration: none;
+  display: inline-block; cursor: pointer; border: none;
+  box-shadow: 0 2px 5px rgba(73,142,232,.2),
+              inset 1px 1px 0 rgba(73,142,232,.5), inset 0 0 16px rgba(242,242,242,.15);
+  white-space: nowrap;
+  align-self: flex-start; /* prevent column-flex stretch */
+}
+.btn-signup:hover { opacity: .9; }
+
+.courses-section { display: flex; flex-direction: column; gap: 60px; }
+.courses-header  { display: flex; flex-direction: column; gap: 12px; }
+
+.filter-btn {
+  display: flex; align-items: center; gap: 11px;
+  background: white; border: 1px solid #f3f3f3; border-radius: 5px;
+  padding: 7px 10px; height: 40px; cursor: pointer;
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: #7f869d; align-self: flex-start;
+}
+.filter-btn img { width: 21px; height: 18px; }
+
+.courses-body   { display: flex; flex-direction: column; gap: 30px; }
+.courses-row    { display: flex; gap: 30px; justify-content: flex-start; }
+
+.course-card {
+  background: rgba(250,250,249,.7);
+  border-radius: 34px; padding: 30px; width: 350px;
+  display: flex; flex-direction: column; gap: 25px;
+  box-shadow: 0 4px 5px rgba(73,142,232,.2),
+              inset 1px 1px 0 rgba(30,77,139,.5), inset -1px -1px 0 rgba(30,77,139,.5),
+              inset 0 0 16px rgba(242,242,242,.8);
+}
+.course-thumb { background: #1e3a8a; height: 200px; width: 100%; border-radius: 14px; }
+.course-info  { display: flex; flex-direction: column; gap: 12px; }
+.course-title {
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 30px; color: #00031e; letter-spacing: -0.6px; line-height: 1;
+}
+.course-meta {
+  display: flex; flex-direction: column; gap: 4px;
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 14px; color: #212e36; line-height: 1.4;
+}
+
+.btn-learn {
+  background: linear-gradient(180deg, #498ee8 0%, #1e3a8a 100%);
+  padding: 10px 20px; border-radius: 9999px;
+  font-family: 'Raleway', sans-serif; font-weight: 500;
+  font-size: 16px; color: #fafaf9; text-decoration: none;
+  display: inline-block; cursor: pointer; border: none;
+  box-shadow: 0 2px 5px rgba(73,142,232,.2),
+              inset 1px 1px 0 rgba(73,142,232,.5), inset 0 0 16px rgba(242,242,242,.15);
+  white-space: nowrap;
+  align-self: flex-start; /* prevent column-flex stretch */
+}
+.btn-learn:hover { opacity: .9; }
+
+.show-more { display: flex; justify-content: center; margin-top: 20px; }
+
+.btn-blue-lg {
+  background: linear-gradient(180deg, #498ee8 0%, #1e3a8a 100%);
+  padding: 15px 20px; border-radius: 9999px;
+  font-family: 'League Spartan', sans-serif; font-weight: 500;
+  font-size: 24px; color: #fafaf9; text-decoration: none;
+  display: inline-block; cursor: pointer; border: none;
+  box-shadow: 0 2px 5px rgba(73,142,232,.2), 0 4px 4px rgba(0,0,0,.1),
+              inset 1px 1px 0 rgba(73,142,232,.5), inset 0 0 16px rgba(242,242,242,.15);
+  white-space: nowrap;
+}
+.btn-blue-lg:hover { opacity: .9; }
